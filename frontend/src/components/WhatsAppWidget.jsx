@@ -9,15 +9,15 @@ export const WhatsAppWidget = () => {
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3" data-testid="whatsapp-widget">
+    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex items-center gap-3" data-testid="whatsapp-widget">
       {/* Tooltip */}
       <div
-        className={`bg-white text-stone-800 text-sm font-medium px-4 py-2 rounded-full shadow-lg border border-stone-100 whitespace-nowrap transition-all duration-300 ${
+        className={`hidden sm:block bg-white text-stone-800 text-xs sm:text-sm font-medium px-4 py-2 rounded-full shadow-lg border border-stone-200/80 whitespace-nowrap transition-all duration-300 ${
           hovered ? "opacity-100 translate-x-0" : "opacity-0 translate-x-4 pointer-events-none"
         }`}
         data-testid="whatsapp-tooltip"
       >
-        Chat with us!
+        Chat with our showroom!
       </div>
 
       {/* WhatsApp Button */}
@@ -27,7 +27,7 @@ export const WhatsAppWidget = () => {
         rel="noopener noreferrer"
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
-        className="whatsapp-btn w-14 h-14 bg-[#25D366] hover:bg-[#20bd5a] rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110"
+        className="whatsapp-btn w-12 h-12 sm:w-14 sm:h-14 bg-[#25D366] hover:bg-[#20bd5a] rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110"
         data-testid="whatsapp-btn"
         aria-label="Chat on WhatsApp"
       >

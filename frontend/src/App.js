@@ -18,15 +18,18 @@ import WhatsAppWidget from "@/components/WhatsAppWidget";
 
 function App() {
   return (
-    <div className="App min-h-screen bg-stone-50">
+    <div className="App min-h-screen bg-stone-50 overflow-x-clip flex flex-col">
       <BrowserRouter>
         <ScrollToTop />
         <Navbar />
-        <main>
+        <main className="flex-1">
           <Suspense
             fallback={
-              <div className="min-h-[40vh] flex items-center justify-center text-stone-500">
-                Loading page...
+              <div className="min-h-[60vh] flex flex-col items-center justify-center gap-3 text-stone-500">
+                <div className="w-10 h-10 rounded-full border-2 border-stone-200 border-t-amber-600 animate-spin" />
+                <span className="font-serif text-sm tracking-widest uppercase text-stone-600">
+                  Loading Sheeshmahal...
+                </span>
               </div>
             }
           >

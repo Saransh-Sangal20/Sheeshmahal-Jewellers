@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { MapPin, Phone, Clock, Facebook, Instagram, Youtube, MessageCircle } from "lucide-react";
+import { MapPin, Phone, Clock, Facebook, Instagram, MessageCircle, ArrowUpRight } from "lucide-react";
 
 export const Footer = () => {
   const whyShopReasons = [
@@ -14,19 +14,19 @@ export const Footer = () => {
     <footer className="bg-stone-900 text-stone-50" data-testid="footer">
       {/* Why Shop Section */}
       <div className="border-b border-stone-800">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 py-16">
-          <h3 className="font-serif text-2xl md:text-3xl font-semibold mb-8 text-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-12 sm:py-16">
+          <h3 className="font-serif text-2xl md:text-3xl font-semibold mb-10 text-center">
             Why Shop at <span className="text-amber-500">Sheeshmahal Jewellers</span> in Varanasi?
           </h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             {whyShopReasons.map((reason, index) => (
               <div
                 key={index}
-                className="flex items-start gap-3 text-stone-300"
+                className="flex flex-col justify-between gap-3 rounded-2xl bg-stone-800/50 border border-stone-800 p-5 text-stone-300 hover:border-amber-500/40 transition-colors"
                 data-testid={`why-shop-reason-${index}`}
               >
-                <span className="text-amber-500 font-serif text-xl">
-                  {index + 1}.
+                <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-500/15 text-amber-400 font-serif text-sm font-semibold">
+                  0{index + 1}
                 </span>
                 <p className="text-sm leading-relaxed">{reason}</p>
               </div>
@@ -36,8 +36,8 @@ export const Footer = () => {
       </div>
 
       {/* Main Footer */}
-      <div className="max-w-7xl mx-auto px-6 md:px-12 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-12 sm:py-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
           {/* Brand */}
           <div>
             <h4 className="font-serif text-2xl font-semibold mb-4">
@@ -50,36 +50,36 @@ export const Footer = () => {
               A legacy of trust and timeless elegance in the heart of Varanasi, crafting precious memories for generations.
             </p>
             {/* Social Links */}
-            <div className="flex gap-4">
+            <div className="flex gap-3">
               <a
                 href="https://www.facebook.com/share/1AzM9fEE9j/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 flex items-center justify-center bg-stone-800 hover:bg-amber-600 transition-colors duration-300 rounded-none"
+                className="w-10 h-10 flex items-center justify-center bg-stone-800 hover:bg-amber-600 transition-colors duration-300 rounded-full"
                 data-testid="social-facebook"
                 aria-label="Facebook"
               >
-                <Facebook className="w-5 h-5" />
+                <Facebook className="w-4 h-4" />
               </a>
               <a
                 href="https://www.instagram.com/sheeshmahal__jewellers?igsh=NnhyM3luMDVpOHo2"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 flex items-center justify-center bg-stone-800 hover:bg-amber-600 transition-colors duration-300 rounded-none"
+                className="w-10 h-10 flex items-center justify-center bg-stone-800 hover:bg-amber-600 transition-colors duration-300 rounded-full"
                 data-testid="social-instagram"
                 aria-label="Instagram"
               >
-                <Instagram className="w-5 h-5" />
+                <Instagram className="w-4 h-4" />
               </a>
               <a
                 href="https://wa.me/919839555066"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 flex items-center justify-center bg-stone-800 hover:bg-amber-600 transition-colors duration-300 rounded-none"
+                className="w-10 h-10 flex items-center justify-center bg-stone-800 hover:bg-amber-600 transition-colors duration-300 rounded-full"
                 data-testid="social-whatsapp"
                 aria-label="WhatsApp"
               >
-                <MessageCircle className="w-5 h-5" />
+                <MessageCircle className="w-4 h-4" />
               </a>
             </div>
           </div>
@@ -90,36 +90,22 @@ export const Footer = () => {
               Quick Links
             </h5>
             <nav className="flex flex-col gap-3">
-              <Link
-                to="/"
-                className="text-stone-400 hover:text-amber-500 transition-colors text-sm"
-              >
-                Home
-              </Link>
-              <Link
-                to="/gallery"
-                className="text-stone-400 hover:text-amber-500 transition-colors text-sm"
-              >
-                Gallery
-              </Link>
-              <Link
-                to="/about"
-                className="text-stone-400 hover:text-amber-500 transition-colors text-sm"
-              >
-                About Us
-              </Link>
-              <Link
-                to="/contact"
-                className="text-stone-400 hover:text-amber-500 transition-colors text-sm"
-              >
-                Contact
-              </Link>
-              <Link
-                to="/location"
-                className="text-stone-400 hover:text-amber-500 transition-colors text-sm"
-              >
-                Location
-              </Link>
+              {[
+                { label: "Home", to: "/" },
+                { label: "Gallery", to: "/gallery" },
+                { label: "About Us", to: "/about" },
+                { label: "Contact", to: "/contact" },
+                { label: "Location", to: "/location" },
+              ].map((item) => (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className="text-stone-400 hover:text-amber-400 transition-colors text-sm inline-flex items-center gap-1 w-fit group"
+                >
+                  <span>{item.label}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
+                </Link>
+              ))}
             </nav>
           </div>
 
@@ -142,23 +128,24 @@ export const Footer = () => {
               href="https://www.google.com/maps/place/Sheeshmahal+Jewellers"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-amber-500 hover:text-amber-400 text-sm underline underline-offset-4"
+              className="inline-flex items-center gap-1.5 text-amber-400 hover:text-amber-300 text-sm underline underline-offset-4"
               data-testid="footer-maps-link"
             >
               View on Google Maps
+              <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
           </div>
 
           {/* Contact & Hours */}
           <div>
             <h5 className="uppercase tracking-widest text-xs font-semibold mb-6 text-stone-300">
-              Contact & Hours
+              Contact &amp; Hours
             </h5>
             <div className="flex items-center gap-3 text-stone-400 mb-4">
               <Phone className="w-5 h-5 text-amber-500 flex-shrink-0" />
               <a
                 href="tel:+919839555066"
-                className="text-sm hover:text-amber-500 transition-colors"
+                className="text-sm hover:text-amber-400 transition-colors"
                 data-testid="footer-phone"
               >
                 +91 98395 55066
@@ -166,7 +153,7 @@ export const Footer = () => {
             </div>
             <div className="flex items-start gap-3 text-stone-400">
               <Clock className="w-5 h-5 text-amber-500 flex-shrink-0 mt-0.5" />
-              <div className="text-sm">
+              <div className="text-sm space-y-1">
                 <p>Weekdays: 10:00 AM - 9:00 PM</p>
                 <p>Sunday: 10:00 AM - 6:00 PM</p>
               </div>
@@ -178,16 +165,16 @@ export const Footer = () => {
       <div className="border-t border-stone-800">
         <div className="max-w-7xl mx-auto px-6 md:px-12 py-6 text-center space-y-2">
           {/* Copyright */}
-          <p className="text-stone-500 text-sm">
+          <p className="text-stone-400 text-sm">
             &copy; {new Date().getFullYear()} Sheeshmahal Jewellers. All rights reserved.
           </p>
           {/* Watermark */}
-          <p className="text-stone-600 text-xs tracking-wide">
+          <p className="text-stone-500 text-xs tracking-wide">
             Crafted by{" "}
             <span className="text-amber-400 font-medium hover:text-amber-300 transition">
               Saransh Sangal
             </span>{" "}
-            &{" "}
+            &amp;{" "}
             <span className="text-amber-400 font-medium hover:text-amber-300 transition">
               Sandeep Kumar
             </span>

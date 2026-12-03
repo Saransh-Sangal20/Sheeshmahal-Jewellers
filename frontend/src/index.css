@@ -24,7 +24,7 @@
     --border: 30 6% 90%;
     --input: 30 6% 90%;
     --ring: 32 95% 44%;
-    --radius: 0rem;
+    --radius: 0.75rem;
     --chart-1: 32 95% 44%;
     --chart-2: 173 58% 39%;
     --chart-3: 197 37% 24%;
@@ -56,6 +56,27 @@ code {
 /* Smooth scroll */
 html {
     scroll-behavior: smooth;
+}
+
+/* Text selection */
+::selection {
+    background-color: hsl(32 95% 44% / 0.2);
+    color: hsl(20 14% 10%);
+}
+
+/* Hide scrollbars cleanly where used */
+.scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+
+/* Horizontal fade mask for marquees */
+.marquee-mask {
+    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
 }
 
 /* Custom scrollbar */
