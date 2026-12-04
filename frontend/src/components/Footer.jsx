@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { MapPin, Phone, Clock, Facebook, Instagram, MessageCircle, ArrowUpRight } from "lucide-react";
+import logo from "@/assets/logo.png";
 
 export const Footer = () => {
   const whyShopReasons = [
@@ -40,12 +41,19 @@ export const Footer = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
           {/* Brand */}
           <div>
-            <h4 className="font-serif text-2xl font-semibold mb-4">
-              Sheeshmahal
-              <span className="block text-amber-500 text-lg">
-                Jewellers
-              </span>
-            </h4>
+            <div className="flex items-center gap-3 mb-4">
+              <img
+                src={logo}
+                alt="Sheeshmahal Jewellers logo"
+                className="h-12 w-12 rounded-full object-contain bg-white p-1 shadow-md flex-shrink-0"
+              />
+              <h4 className="font-serif text-2xl font-semibold leading-tight">
+                Sheeshmahal
+                <span className="block text-amber-500 text-lg">
+                  Jewellers
+                </span>
+              </h4>
+            </div>
             <p className="text-stone-400 text-sm leading-relaxed mb-6">
               A legacy of trust and timeless elegance in the heart of Varanasi, crafting precious memories for generations.
             </p>

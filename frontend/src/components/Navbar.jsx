@@ -49,7 +49,7 @@ export const Navbar = () => {
               <img
                 src={logo}
                 alt="Sheeshmahal Jewellers logo - best jewellery shop in Varanasi"
-                className="h-11 sm:h-14 md:h-16 w-auto flex-shrink-0 object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                className="h-11 sm:h-14 md:h-16 w-auto flex-shrink-0 rounded-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
               />
               <div className="flex flex-col sm:flex-row sm:items-baseline leading-none truncate">
                 <span className="font-serif text-lg sm:text-2xl lg:text-3xl font-semibold text-stone-900 tracking-tight">
@@ -122,11 +122,18 @@ export const Navbar = () => {
                 </SheetTrigger>
                 <SheetContent side="right" className="w-[85vw] max-w-[320px] bg-stone-50 rounded-l-2xl flex flex-col justify-between overflow-y-auto">
                   <div className="flex flex-col gap-6 mt-10">
-                    <div className="font-serif text-xl font-semibold text-stone-900 pb-4 border-b border-stone-200">
-                      Sheeshmahal
-                      <span className="block text-amber-600 text-lg font-semibold">
-                        Jewellers
-                      </span>
+                    <div className="flex items-center gap-3 pb-4 border-b border-stone-200">
+                      <img
+                        src={logo}
+                        alt="Sheeshmahal Jewellers logo"
+                        className="h-12 w-12 rounded-full object-contain bg-white p-0.5 shadow-sm flex-shrink-0"
+                      />
+                      <div className="font-serif text-xl font-semibold text-stone-900 leading-tight">
+                        Sheeshmahal
+                        <span className="block text-amber-600 text-lg font-semibold">
+                          Jewellers
+                        </span>
+                      </div>
                     </div>
                     <nav className="flex flex-col gap-2">
                       {navLinks.map((link) => {
