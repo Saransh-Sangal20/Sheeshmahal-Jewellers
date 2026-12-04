@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Eye, ArrowUpRight } from "lucide-react";
+import LiningNumbers from "@/components/LiningNumbers";
 
 export const JewelleryCard = ({ item, onSelect }) => {
   const handleKeyDown = (e) => {
@@ -54,7 +55,7 @@ export const JewelleryCard = ({ item, onSelect }) => {
       <div className="flex-1 flex flex-col px-1.5 pb-1.5 space-y-1.5">
         <div className="flex items-start justify-between gap-2 min-h-[3.25rem]">
           <h3 className="font-serif text-lg md:text-xl text-stone-900 font-semibold leading-snug line-clamp-2 group-hover:text-amber-700 transition-colors">
-            {item.name}
+            <LiningNumbers text={item.name} />
           </h3>
           {onSelect && (
             <ArrowUpRight className="w-4 h-4 text-stone-400 group-hover:text-amber-600 transition-colors flex-shrink-0 mt-1" />

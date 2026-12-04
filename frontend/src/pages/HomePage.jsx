@@ -18,6 +18,7 @@ import ReviewCard from "@/components/ReviewCard";
 import JewelleryCard from "@/components/JewelleryCard";
 import JewelleryModal from "@/components/JewelleryModal";
 import ShowroomFaq from "@/components/ShowroomFaq";
+import LiveRatesWidget from "@/components/LiveRatesWidget";
 import about2 from "@/assets/about2.jpeg";
 
 const HERO_IMAGE =
@@ -267,6 +268,9 @@ export const HomePage = () => {
         </div>
       </section>
 
+      {/* Live Varanasi Gold & Silver Rates Widget */}
+      <LiveRatesWidget />
+
       {/* Categories Section */}
       <section className="py-16 sm:py-20 md:py-28" aria-labelledby="home-categories-title">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
@@ -413,7 +417,7 @@ export const HomePage = () => {
                 />
               </div>
               <div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-5 sm:left-6 sm:max-w-xs rounded-2xl bg-stone-900/95 backdrop-blur-md text-white p-5 shadow-xl border border-stone-700/60">
-                <p className="font-serif text-2xl font-semibold text-amber-400">50+ Years</p>
+                <p className="font-num text-2xl font-bold text-amber-400">50+ Years</p>
                 <p className="text-xs text-stone-300 mt-1 leading-relaxed">
                   Serving Varanasi families from Sheeshmahal Chauraha, near Rani Sati Mandir.
                 </p>
@@ -442,11 +446,11 @@ export const HomePage = () => {
 
               <div className="grid grid-cols-2 gap-4 mb-8">
                 <div className="rounded-2xl bg-white border border-stone-200/80 p-4">
-                  <p className="font-serif text-2xl font-semibold text-stone-900">100%</p>
+                  <p className="font-num text-2xl font-bold text-stone-900">100%</p>
                   <p className="text-xs text-stone-500 mt-1">BIS Hallmarked &amp; Buyback Assured</p>
                 </div>
                 <div className="rounded-2xl bg-white border border-stone-200/80 p-4">
-                  <p className="font-serif text-2xl font-semibold text-stone-900">Custom</p>
+                  <p className="font-num text-2xl font-bold text-stone-900">Custom</p>
                   <p className="text-xs text-stone-500 mt-1">Bespoke Bridal &amp; Trousseau Design</p>
                 </div>
               </div>

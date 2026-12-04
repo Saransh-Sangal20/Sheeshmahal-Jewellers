@@ -1,6 +1,7 @@
 import * as AccordionPrimitive from "@radix-ui/react-accordion";
 import { ChevronDown } from "lucide-react";
 import { motion } from "framer-motion";
+import LiningNumbers from "@/components/LiningNumbers";
 
 const FAQ_ITEMS = [
   {
@@ -51,7 +52,9 @@ export const ShowroomFaq = () => {
             >
               <AccordionPrimitive.Header>
                 <AccordionPrimitive.Trigger className="flex w-full items-center justify-between py-5 text-left font-serif text-base md:text-lg font-medium text-stone-900 transition-colors hover:text-amber-700 [&[data-state=open]>svg]:rotate-180 [&[data-state=open]>svg]:text-amber-600">
-                  <span>{item.q}</span>
+                  <span>
+                    <LiningNumbers text={item.q} />
+                  </span>
                   <ChevronDown className="h-5 w-5 flex-shrink-0 text-stone-500 transition-transform duration-300 ml-4" />
                 </AccordionPrimitive.Trigger>
               </AccordionPrimitive.Header>

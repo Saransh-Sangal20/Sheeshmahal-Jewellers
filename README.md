@@ -1,6 +1,6 @@
-# Sheeshmahal Jewellers - Website
+# Sheeshmahal Jewellers — Website
 
-A modern, elegant jewellery showroom website for **Sheeshmahal Jewellers**, a trusted jewellery store in Varanasi, India. Built as a fully static frontend application — no backend or database required.
+A modern, responsive luxury jewellery showroom website for **Sheeshmahal Jewellers** in Varanasi, India. Built as a static React application with live Varanasi gold and silver bullion rates—no custom backend or database required.
 
 ---
 
@@ -8,11 +8,12 @@ A modern, elegant jewellery showroom website for **Sheeshmahal Jewellers**, a tr
 
 | Page | Route | Description |
 |------|-------|-------------|
-| Home | `/` | Hero banner, shop by category, featured pieces, customer reviews marquee, CTA |
-| Gallery | `/gallery` | Full jewellery listing with category filters (Gold, Silver, Diamond, Platinum) |
-| About | `/about` | Store story, values, and promise section |
-| Contact | `/contact` | Store address, phone, hours + customer review submission form |
-| Location | `/location` | Google Maps embed with directions and landmark info |
+| Home | `/` | Hero banner, trust assurance bar, live Varanasi rate widget, shop by category, featured pieces with Quick View, heritage showcase, customer reviews marquee, FAQ accordion, and CTA |
+| Gallery | `/gallery` | Full jewellery catalog with live search, category filter pills (`All`, `Gold`, `Silver`, `Diamond`, `Platinum`), piece counter, and Quick-View modal with WhatsApp enquiry |
+| Live Rates | `/rates` | Live Varanasi 24K, 22K, 18K, 14K gold & 999 silver rates, historical comparison & weight tables, 30D/6M/1Y Recharts price trend chart, interactive Gold & Silver calculator, BIS Hallmark/HUID guide, and FAQs |
+| About | `/about` | Store heritage story, showroom milestones (`50+ Years`, `BIS 916`, `100% Buyback`), core values, and brand promise |
+| Contact | `/contact` | Showroom address, clickable phone & WhatsApp actions, opening hours, and tabbed **Leave a Review** / **Book Visit** (WhatsApp) card |
+| Location | `/location` | Interactive Google Maps embed, landmark guidance near Rani Sati Mandir, and direct call/directions actions |
 
 ---
 
@@ -20,62 +21,90 @@ A modern, elegant jewellery showroom website for **Sheeshmahal Jewellers**, a tr
 
 | Layer | Technology |
 |-------|-----------|
-| Framework | React (Create React App + CRACO) |
-| Styling | Tailwind CSS, shadcn/ui |
-| Animations | Framer Motion |
+| Framework | React 18 (Create React App + CRACO) |
+| Styling | Tailwind CSS, Radix UI (`Dialog`, `Accordion`, `Sheet`, `Label`), shadcn/ui |
+| Charts & Motion | Recharts (`AreaChart`), Framer Motion |
 | Icons | Lucide React |
-| Data | Static JSON files + localStorage |
+| SEO | React Helmet + JSON-LD `JewelryStore` schema |
+| Data & Live Rates | Static JSON (`public/data/`), `localStorage`, and live client-side bullion/FX APIs |
 
-> **No backend, no database, no server** — the entire site runs as a static frontend.
+> **No custom backend or database required** — runs completely on static hosting (Vercel, Netlify, GitHub Pages, etc.).
 
 ---
 
 ## Project Structure
 
+```text
+Sheeshmahal-Jewellers/
+├── README.md
+└── frontend/
+    ├── package.json
+    ├── jsconfig.json
+    ├── tailwind.config.js
+    ├── craco.config.js
+    ├── vercel.json
+    ├── public/
+    │   ├── index.html
+    │   ├── sitemap.xml
+    │   └── data/
+    │       ├── jewellery.json             # Product catalog (edit to update gallery & featured pieces)
+    │       └── reviews.json               # Base customer reviews shown on homepage marquee
+    └── src/
+        ├── App.js                         # Lazy-loaded React Router setup & shared layout
+        ├── App.css                        # App utilities & WhatsApp pulse animation
+        ├── index.css                      # Tailwind base, CSS variables, .font-num tabular numerals
+        ├── assets/
+        │   ├── logo.png                   # Sheeshmahal Jewellers logo
+        │   ├── about.jpeg                 # About page hero image
+        │   └── about2.jpeg                # Showroom interior image (Home & About)
+        ├── services/
+        │   └── bullionRates.js            # Live Varanasi gold/silver spot + historical rate fetcher
+        ├── hooks/
+        │   └── useVaranasiRates.js        # Auto-refreshing hook (60s polling + manual refresh)
+        ├── components/
+        │   ├── Navbar.jsx                 # Sticky navbar with active indicator & mobile/tablet drawer
+        │   ├── Footer.jsx                 # "Why shop with us", quick links, contact & hours
+        │   ├── LiveRatesWidget.jsx        # Docked desktop live rate drawer & mobile live rate card
+        │   ├── JewelleryCard.jsx          # Equal-height rounded product card with Quick View trigger
+        │   ├── JewelleryModal.jsx         # Quick-View lightbox with WhatsApp, Call & Directions CTAs
+        │   ├── ReviewCard.jsx             # Customer testimonial card for marquee
+        │   ├── ShowroomFaq.jsx            # Home page showroom FAQ accordion
+        │   ├── LiningNumbers.jsx          # Renders digits inside serif headings in tabular sans-serif
+        │   ├── WhatsAppWidget.jsx         # Floating WhatsApp chat widget
+        │   ├── ScrollToTop.js             # Scrolls to top on route change
+        │   ├── Seo.jsx                    # Per-page meta, Open Graph, geo & JSON-LD tags
+        │   ├── rates/
+        │   │   ├── PriceCalculator.jsx    # Interactive Gold (24K–14K) & Silver estimator + WhatsApp quote
+        │   │   ├── PriceTrendChart.jsx    # Interactive 30D / 6M / 1Y Recharts area trend chart
+        │   │   ├── RatesTables.jsx        # Comparison (Today/1D/1W/1M), Weight Matrix & Daily History
+        │   │   └── BuyingGuideAndFaq.jsx  # Live bill formula, 24K–14K table, BIS HUID guide & FAQs
+        │   └── ui/                        # Reusable UI primitives (button, dialog, input, sheet, etc.)
+        └── pages/
+            ├── HomePage.jsx
+            ├── GalleryPage.jsx
+            ├── RatesPage.jsx
+            ├── AboutPage.jsx
+            ├── ContactPage.jsx
+            └── LocationPage.jsx
 ```
-/app
-├── frontend/
-│   ├── package.json
-│   ├── tailwind.config.js
-│   ├── craco.config.js
-│   └── src/
-│       ├── App.js                  # React Router setup
-│       ├── App.css                 # Custom CSS (hover effects, WhatsApp pulse animation)
-│       ├── index.css               # Tailwind config, fonts, CSS variables
-│       ├── assets/
-│       │   ├── logo.png            # Sheeshmahal Jewellers logo
-│       │   ├── about.png           # About page hero image
-│       │   └── about2.png          # About page showroom image
-│       ├── components/
-│       │   ├── Navbar.jsx          # Sticky nav with mobile hamburger menu
-│       │   ├── Footer.jsx          # "Why shop with us", social links, contact info
-│       │   ├── ReviewCard.jsx      # Individual review card (used in homepage marquee)
-│       │   ├── JewelleryCard.jsx   # Individual jewellery card (used in gallery grid)
-│       │   ├── WhatsAppWidget.jsx  # Floating WhatsApp chat button (all pages)
-│       │   └── ScrollToTop.js      # Scrolls to top on route change
-│       ├── pages/
-│       │   ├── HomePage.jsx        # Hero, categories, featured, reviews, CTA
-│       │   ├── GalleryPage.jsx     # Jewellery grid with category filter
-│       │   ├── AboutPage.jsx       # Story, values, promise
-│       │   ├── ContactPage.jsx     # Contact info + review submission form
-│       │   └── LocationPage.jsx    # Google Maps iframe + directions
-│       └── components/ui/          # shadcn/ui components (button, input, dialog, etc.)
-│
-│   └── public/
-│       └── data/
-│           ├── jewellery.json      # All jewellery items (edit this to update gallery)
-│           └── reviews.json        # Base customer reviews (edit this to add permanent reviews)
-```
+
+---
+
+## Live Varanasi Bullion Rates
+
+The Home Page widget ([`LiveRatesWidget.jsx`](frontend/src/components/LiveRatesWidget.jsx)) and the dedicated rates page ([`RatesPage.jsx`](frontend/src/pages/RatesPage.jsx)) fetch live market data directly in the browser via [`bullionRates.js`](frontend/src/services/bullionRates.js):
+- **Live Spot Bullion:** `XAU` (Gold) and `XAG` (Silver) in USD per troy ounce from `api.gold-api.com`
+- **Live Currency Conversion:** `USD/INR` exchange rate from `open.er-api.com`
+- **Historical Daily & Long-Term Trend Data:** Dated INR bullion snapshots from `@fawazahmed0/currency-api` (via jsDelivr CDN)
+- **Varanasi Market Calibration:** Applies India customs/duty & local Sarafa spread to estimate Varanasi counter rates across `24K`, `22K`, `18K`, `14K` Gold and `999` Silver, auto-refreshing every 60 seconds.
 
 ---
 
 ## Data Management
 
-Since there's no backend or database, all data lives in **JSON files** and **localStorage**.
+### Jewellery Items — `frontend/public/data/jewellery.json`
 
-### Jewellery Items — `public/data/jewellery.json`
-
-To add, edit, or remove jewellery items, simply modify this file:
+Add, edit, or remove products in `frontend/public/data/jewellery.json`:
 
 ```json
 {
@@ -88,78 +117,12 @@ To add, edit, or remove jewellery items, simply modify this file:
 }
 ```
 
-| Field | Description |
-|-------|-------------|
-| `id` | Unique identifier (any string, must be unique) |
-| `name` | Display name of the jewellery piece |
-| `category` | Category for filtering — `Gold`, `Silver`, `Diamond`, or `Platinum` |
-| `description` | Short description shown on cards |
-| `imageUrl` | Direct URL to the jewellery image |
-| `createdAt` | Date string (used for ordering) |
+> Adding a new `category` value automatically adds a matching filter pill on the Gallery page.
 
-> **Adding a new category?** Just use a new category name in any item — the gallery filter will automatically pick it up.
+### Customer Reviews — `frontend/public/data/reviews.json` & `localStorage`
 
-### Customer Reviews — `public/data/reviews.json`
-
-Permanent reviews that always show on the homepage. Edit this file to add or remove them:
-
-```json
-{
-  "id": "r1",
-  "name": "Priya Sharma",
-  "rating": 5,
-  "comment": "Absolutely stunning collection!",
-  "createdAt": "2025-04-12T00:00:00.000Z",
-  "approved": true
-}
-```
-
-### User-Submitted Reviews — `localStorage`
-
-When visitors submit a review through the Contact page form:
-- The review is saved to `localStorage` under the key `userReviews`
-- It immediately appears in the homepage reviews marquee alongside the JSON reviews
-- These reviews persist in the visitor's browser but are not shared across devices
-
-> To make a user-submitted review permanent, copy it from the browser's localStorage into `reviews.json`.
-
----
-
-## Features
-
-### WhatsApp Chat Widget
-A floating green WhatsApp button appears on every page (bottom-right corner):
-- Shows **"Chat with us!"** tooltip on hover
-- Opens WhatsApp chat to **+91 98395 55066** with a pre-filled message
-- Includes a pulse animation to draw attention
-
-### Review Form
-The Contact page includes a review form where customers can:
-- Enter their name
-- Select a 1-5 star rating
-- Write a review comment
-- Submit — the review is saved locally and appears on the homepage
-
-### Gallery Filters
-The Gallery page supports filtering by category:
-- **All** — shows every item
-- **Gold**, **Silver**, **Diamond**, **Platinum** — filters by category
-- Categories are extracted automatically from the jewellery data
-
-### Responsive Design
-- Desktop navigation with category links
-- Mobile hamburger menu with slide-out drawer
-- All pages are fully responsive
-
----
-
-## Design
-
-- **Theme:** Stone, amber, and dark palette — minimal and elegant
-- **Fonts:** Playfair Display (serif headings) + Manrope (sans-serif body)
-- **Animations:** Framer Motion for page transitions and scroll reveals
-- **Icons:** Lucide React
-- **Components:** shadcn/ui (buttons, inputs, dialogs, tabs, sheets)
+- Base reviews live in `frontend/public/data/reviews.json`.
+- Visitor-submitted reviews from the Contact page form are stored in `localStorage` (`userReviews`) and immediately appear in the homepage reviews marquee.
 
 ---
 
@@ -167,40 +130,27 @@ The Gallery page supports filtering by category:
 
 ### Prerequisites
 
-- **Node.js 18+** — [Download](https://nodejs.org/)
-- **Yarn** — `npm install -g yarn`
+- **Node.js 18+**
+- **npm** or **Yarn**
 
-> No Python, MongoDB, or any backend setup required.
-
-### 1. Clone the Repository
-
-```bash
-git clone <your-repo-url>
-cd sheeshmahal-jewellers
-```
-
-### 2. Install Dependencies
+### Run Locally
 
 ```bash
 cd frontend
-yarn install
+npm install
+npm start
 ```
 
-### 3. Run the Application
+Opens at **http://localhost:3000** (you can also use `yarn install` and `yarn start`).
+
+### Build for Production
 
 ```bash
-yarn start
+cd frontend
+npm run build
 ```
 
-The app opens at **http://localhost:3000**
-
-### 4. Build for Production
-
-```bash
-yarn build
-```
-
-The optimized production build is output to the `frontend/build/` folder. This can be deployed to any static hosting service (Netlify, Vercel, GitHub Pages, etc.)
+Outputs the optimized static bundle to `frontend/build/`.
 
 ---
 
@@ -208,28 +158,24 @@ The optimized production build is output to the `frontend/build/` folder. This c
 
 | Action | Command |
 |--------|---------|
-| Install dependencies | `cd frontend && yarn install` |
-| Start development server | `cd frontend && yarn start` |
-| Build for production | `cd frontend && yarn build` |
-| Add a new dependency | `cd frontend && yarn add <package-name>` |
+| Install dependencies | `cd frontend && npm install` |
+| Start development server | `cd frontend && npm start` |
+| Build for production | `cd frontend && npm run build` |
+| Run tests | `cd frontend && npm test` |
 
 ---
 
 ## Deployment
 
-Since this is a fully static site, you can deploy it to any static hosting provider:
-
-- **Vercel** — `vercel deploy` from the `frontend/` folder
-- **Netlify** — connect your repo and set build command to `yarn build`, publish directory to `build`
-- **GitHub Pages** — use `gh-pages` package
-- **Any web server** — just serve the contents of `frontend/build/`
+- **Vercel:** Deploy from `frontend/` (`vercel.json` includes SPA fallback rewrites).
+- **Netlify / Static Hosts:** Set base directory to `frontend`, build command to `npm run build`, and publish directory to `frontend/build`.
 
 ---
 
 ## Contact
 
-**Sheeshmahal Jewellers**
-Nati Imli, Ramkatora, Near Rani Sati Mandir, Varanasi, Uttar Pradesh 221001
+**Sheeshmahal Jewellers**  
+Sheeshmahal Chauraha, Nati Imli, Near Rani Sati Mandir, Varanasi, Uttar Pradesh 221001  
 Phone: +91 98395 55066
 
 - [Instagram](https://www.instagram.com/sheeshmahal__jewellers)

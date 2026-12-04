@@ -7,6 +7,7 @@ import ScrollToTop from "@/components/ScrollToTop";
 // Pages
 const HomePage = lazy(() => import("@/pages/HomePage"));
 const GalleryPage = lazy(() => import("@/pages/GalleryPage"));
+const RatesPage = lazy(() => import("@/pages/RatesPage"));
 const AboutPage = lazy(() => import("@/pages/AboutPage"));
 const ContactPage = lazy(() => import("@/pages/ContactPage"));
 const LocationPage = lazy(() => import("@/pages/LocationPage"));
@@ -36,6 +37,7 @@ function App() {
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/gallery" element={<GalleryPage />} />
+              <Route path="/rates" element={<RatesPage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/location" element={<LocationPage />} />

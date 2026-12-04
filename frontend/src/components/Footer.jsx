@@ -25,7 +25,7 @@ export const Footer = () => {
                 className="flex flex-col justify-between gap-3 rounded-2xl bg-stone-800/50 border border-stone-800 p-5 text-stone-300 hover:border-amber-500/40 transition-colors"
                 data-testid={`why-shop-reason-${index}`}
               >
-                <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-500/15 text-amber-400 font-serif text-sm font-semibold">
+                <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-500/15 text-amber-400 font-num text-xs font-bold">
                   0{index + 1}
                 </span>
                 <p className="text-sm leading-relaxed">{reason}</p>
@@ -93,6 +93,7 @@ export const Footer = () => {
               {[
                 { label: "Home", to: "/" },
                 { label: "Gallery", to: "/gallery" },
+                { label: "Live Gold & Silver Rates", to: "/rates" },
                 { label: "About Us", to: "/about" },
                 { label: "Contact", to: "/contact" },
                 { label: "Location", to: "/location" },

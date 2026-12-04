@@ -13,6 +13,7 @@ export const Navbar = () => {
   const navLinks = [
     { name: "Home", path: "/" },
     { name: "Gallery", path: "/gallery" },
+    { name: "Live Rates", path: "/rates" },
     { name: "About", path: "/about" },
     { name: "Contact", path: "/contact" },
     { name: "Location", path: "/location" },
@@ -61,7 +62,7 @@ export const Navbar = () => {
             </Link>
 
             {/* Desktop Navigation */}
-            <div className="hidden lg:flex items-center gap-7">
+            <div className="hidden lg:flex items-center gap-5 xl:gap-7">
               {navLinks.map((link) => {
                 const active = isActive(link.path);
                 return (

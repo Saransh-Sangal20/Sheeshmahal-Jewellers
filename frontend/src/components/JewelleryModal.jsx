@@ -8,6 +8,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import LiningNumbers from "@/components/LiningNumbers";
 
 const WHATSAPP_NUMBER = "919194055066";
 
@@ -54,7 +55,7 @@ export const JewelleryModal = ({ item, open, onOpenChange }) => {
                   <span>Sheeshmahal Collection</span>
                 </div>
                 <DialogTitle className="font-serif text-2xl md:text-3xl text-stone-900">
-                  {item.name}
+                  <LiningNumbers text={item.name} />
                 </DialogTitle>
                 <DialogDescription className="text-stone-600 text-sm md:text-base leading-relaxed">
                   {item.description}

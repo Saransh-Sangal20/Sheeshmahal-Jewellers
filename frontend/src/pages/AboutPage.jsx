@@ -147,7 +147,7 @@ export const AboutPage = () => {
                     key={item.label}
                     className="rounded-2xl bg-white border border-stone-200/80 p-3 sm:p-4 text-center shadow-sm"
                   >
-                    <p className="font-serif text-lg sm:text-2xl font-semibold text-amber-600">
+                    <p className="font-num text-lg sm:text-2xl font-bold text-amber-600">
                       {item.value}
                     </p>
                     <p className="text-[10px] sm:text-xs text-stone-500 mt-1 leading-tight">
